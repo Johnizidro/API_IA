@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="IA.css" />
+  <title>SaI Library - Perguntas</title>
+  <style>
+   
+  </style>
+</head>
+<body>
+  <h1>Faça sua pergunta ao SaI Library</h1>
+  <div>
+    <input type="text" id="inputPergunta" placeholder="Digite sua pergunta aqui" />
+    <button onclick="enviarPergunta()">Enviar</button>
+  </div>
+
+  <div class="resposta-container" id="resposta">A resposta aparecerá aqui...</div>
+
+  <script>
+    async function enviarPergunta() {
+      const pergunta = document.getElementById('inputPergunta').value.trim();
+      const respostaEl = document.getElementById('resposta');
+
+      if (!pergunta) {
+        respostaEl.textContent = 'Por favor, digite uma pergunta antes de enviar.';
+        return;
+      }
+
+      respostaEl.textContent = 'Carregando...';
+
+      try {
+        const response = await fetch('http://localhost:3000/api/pergunta', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pergunta })
+        });
+
+        const data = await response.json();
+
+        // Se a resposta for um objeto, vamos formatar para string legível
+        // Supondo que a resposta tenha um campo com o texto da resposta — você pode adaptar conforme seu retorno real
+
+        let textoResposta = '';
+
+        // Exemplo: se o resultado estiver dentro de data.result ou algo parecido
+        if (typeof data === 'string') {
+          textoResposta = data;
+        } else if (data.result || data.resposta || data.outputs) {
+          // tenta pegar o texto em algum campo comum
+          textoResposta = JSON.stringify(data, null, 2);
+        } else {
+          textoResposta = JSON.stringify(data, null, 2);
+        }
+
+        // Quebras de linha são mantidas via white-space: pre-wrap no CSS, então só insere o texto
+        respostaEl.textContent = textoResposta;
+      } catch (err) {
+        respostaEl.textContent = 'Erro: ' + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
