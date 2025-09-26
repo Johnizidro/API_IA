@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConectaBov - Chat I.A</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <!-- Header simples -->
+  <header>
+    <h1>ConectaBov</h1>
+    <p>Soluções Inteligentes para o Agronegócio</p>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main>
+    <section>
+      <h2>Bem-vindo ao ConectaBov</h2>
+      <p>
+        Aqui será o site da sua empresa. Por enquanto, esta é uma página inicial
+        simples apenas para demonstrar o botão do chat da I.A.
+      </p>
+    </section>
+    <section>
+      <h2>Nossa Missão</h2>
+      <p>
+        Automatizar e modernizar a gestão agropecuária com inteligência
+        artificial, conectando dados, pessoas e resultados.
+      </p>
+    </section>
+  </main>
+
+  <!-- Botão flutuante de chat -->
+<div class="chat-container">
+    <!-- Botão aparece só quando o chat está fechado -->
+    <button class="chat-btn" id="chatBtn">
+      <img src="../img/scarecrow (1) 1.png" alt="Chat ConectaBov">
+    </button>
+  
+    <!-- Caixa de chat escondida inicialmente -->
+    <div class="chat-box" id="chatBox">
+      <div class="chat-header">
+        ConectaBov I.A
+        <span class="close-chat" id="closeChat">✖</span>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <p class="bot-msg">Olá! Eu sou a I.A da ConectaBov, como posso ajudar?</p>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Digite sua mensagem...">
+        <button id="sendBtn">➤</button>
+      </div>
+    </div>
+  </div>
+  
+
+  <script src="../Js/main.js"></script>
+</body>
+</html>
